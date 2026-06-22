@@ -1,0 +1,18 @@
+services:
+  redis:
+    image: redis:7
+    ports:
+      - '6379:6379'
+    command: ["redis-server", "--save", "60", "1"]
+
+  app:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    depends_on:
+      - redis
+    environment:
+      REDIS_URL: redis://redis:6379
+    ports:
+      - '3000:3000'
+    command: ["npm", "run", "dev"]

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gooo le</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script defer src="script.js"></script>
+    <main>
+        <h1>Gooo le</h1>
+        <input id="q" type="text" placeholder="Enter your search query here" autocomplete="off">
+        <div id="suggestions" class="suggestions"></div>
+        <button class="search" id="searchBtn">Search</button>
+        <div id="status" class="status" aria-live="polite"></div>
+        <div id="batch-writes">
+            <h2>Batch Writes</h2>
+            <div>Using the main search box above for the batch query.</div>
+            <label>Count:
+                <select id="batch-count">
+                    <option value="100">100</option>
+                    <option value="500">500</option>
+                    <option value="10000">10000</option>
+                    <option value="20000">20000</option>
+                    <option value="custom">Custom</option>
+                </select>
+                <input id="batch-count-custom" type="number" min="1" style="width:100px;display:none" />
+            </label>
+            <label>Concurrency: <input id="batch-concurrency" type="number" value="100" min="1" /></label>
+            <button id="batch-start">Start Batch</button>
+            <div id="batch-status"></div>
+        </div>
+        
+    </main>
+    
+</body>
+</html>
